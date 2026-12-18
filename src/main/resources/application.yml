@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: ms-mensajeria
+  config:
+    import: optional:file:.env[.properties]
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  port: 8083
+
+app:
+  description: "Microservicio de mensajería - Plazoleta de comidas"
+  version: "1.0.0"
+  sms:
+    provider: ${SMS_PROVIDER:log}
+    default-country-code: ${SMS_DEFAULT_COUNTRY_CODE:+57}
+    sns:
+      region: ${AWS_REGION:us-east-1}
+      sender-id: ${SMS_SENDER_ID:}
+  security:
+    jwt:
+      issuer: ms-plazoleta-users
+      public-key: ${JWT_PUBLIC_KEY_LOCATION:file:keys/public.pem}
